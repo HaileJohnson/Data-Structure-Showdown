@@ -13,9 +13,21 @@ Output: False
 """
 
 def has_duplicates(product_ids):
-    # Your implementation here
-    pass
+    seen = set()
+    for pid in product_ids:
+        if pid in seen:
+            return True
+        seen.add(pid)
+    return False
 
+"""Uses a set to track seen product IDs
+a set only keeps unique items, and checking or adding items
+is a very fast process. Using this code we check through each product ID
+and if it's already in the set we return True. If the code makes it all the 
+way through the set without finding duplicates we return False."""
+
+print(has_duplicates([10, 20, 30, 20, 40]))
+print(has_duplicates([1, 2, 3, 4, 5]))
 
 """
 Problem 2: Order Manager
@@ -29,17 +41,31 @@ task_queue.add_task("Email follow-up")
 task_queue.add_task("Code review")
 task_queue.remove_oldest_task() → "Email follow-up"
 """
-
+from collections import deque
 class TaskQueue:
     def __init__(self):
-        # Your initialization here
-        pass
+        self.tasks = deque()
 
     def add_task(self, task):
-        pass
+        self.tasks.append(task)
 
     def remove_oldest_task(self):
-        pass
+        if self.tasks:
+            return self.tasks.popleft()
+        return None
+    
+task_queue = TaskQueue()
+task_queue.add_task("Email follow-up")
+task_queue.add_task("Code review")
+print(task_queue.remove_oldest_task())
+      
+"""Uses a deque (double-ended queue) to store tasks in order.
+A deque allows the user to quickly add tasks from the front to the end
+Using Append() to add the task to the end and pop to remove the task from 
+the beginning. Both orperations are very fast making this the ideal solution.
+
+"""
+
 
 
 """
@@ -57,10 +83,24 @@ tracker.get_unique_count() → 2
 
 class UniqueTracker:
     def __init__(self):
-        pass
+        self.unique_values = set()
 
     def add(self, value):
-        pass
+        self.unique_values.add(value)
 
     def get_unique_count(self):
-        pass
+        return len(self.unique_values)
+
+tracker = UniqueTracker()
+tracker.add(10)
+tracker.add(20)
+tracker.add(10)
+print(tracker.get_unique_count())
+
+"""Uses a set to track unique values.
+Sets only store one copy of each value, so we can easily
+count how many different values we have seen. (.add(value)) puts
+the value into the set and get_unique_count returned the number of items in
+the set. This method is efficient and straightforward.
+
+"""
